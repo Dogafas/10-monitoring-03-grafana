@@ -5,7 +5,7 @@ Screenshot
 
 ### Задание 2
 
-Scrennshot
+Screenshot
 ![alt text](image-1.png)
 
 > Queries:
@@ -23,3 +23,8 @@ Scrennshot
 `node_load15`
 
 ### Задание 3
+
+Screenshot
+![alt text](image-2.png)
+
+### Задание 4
