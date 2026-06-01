@@ -1,10 +1,10 @@
-
 services:
   prometheus:
     image: prom/prometheus:v3.5.2
     container_name: prometheus
     volumes:
       - ./prometheus:/etc/prometheus:Z
+      - prometheus_data:/prometheus # <-- ДОБАВИТЬ ЭТУ СТРОКУ
     command:
       - "--config.file=/etc/prometheus/prometheus.yml"
       - "--storage.tsdb.path=/prometheus"
@@ -15,8 +15,8 @@ services:
     restart: unless-stopped
     depends_on:
       - nodeexporter
-    expose:
-      - 9090
+    ports: # <-- ДОБАВИТЬ (для доступа к Prometheus UI)
+      - "9090:9090"
     networks:
       - monitor-net
 
@@ -51,9 +51,7 @@ services:
     depends_on:
       - prometheus
     ports:
-      - 3000:3000
-    expose:
-      - 3000
+      - "3000:3000"
     networks:
       - monitor-net
 
@@ -62,5 +60,5 @@ networks:
     driver: bridge
 
 volumes:
-  prometheus_data: {}
-  grafana_data: {}
+  prometheus_data: # <-- ЭТОТ ТОМ ТЕПЕРЬ ИСПОЛЬЗУЕТСЯ
+  grafana_data:
